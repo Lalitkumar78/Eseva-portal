@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: #FAFAF8;
+  color: #10233F;
+}
+
+/* Visible keyboard focus everywhere — WCAG 2.1 requirement */
+:focus-visible {
+  outline: 3px solid #C98A2E;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Skip-to-content link for screen reader / keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #0B3D62;
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+.font-devanagari {
+  font-feature-settings: "liga" 1;
+}
